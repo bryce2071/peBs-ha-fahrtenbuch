@@ -372,3 +372,17 @@ Regel des Nutzers (30.12.2026) für alle peBs-Karten: Die Karte nutzt immer die 
 Höchstbreite (`max-width` in Pixeln) und kein `margin: 0 auto` am äußeren Rahmen (`:host`, `ha-card`, äußerster Behälter); begrenzt
 werden dürfen nur Teile im Inneren. Steht eine Karte allein auf einer Ansicht, gehört sie in eine Ansicht vom Typ `panel`.
 In der Karte hinter dem Fragezeichen erklärt („Volle Breite“).
+
+## Aufklappen statt Springen, Doppelpfeil an jeder Zeile (ab 1.26.0)
+
+- Regeln des Nutzers (2.1.2027) für alle peBs-Karten: (1) „So wenig wie möglich rumspringen“ – was er antippt, öffnet sich
+  genau dort als aufklappender Bereich; springen darf nur der Weg in den Persönlichen Berater. (2) Jede aufklappbare Zeile
+  hat rechts einen Doppelpfeil (kein einfacher Pfeil links – der sieht aus wie ein Haken), reagiert auf ganzer Breite und
+  hat unten eine Zeile „Zuklappen“, ebenfalls auf ganzer Breite.
+- Baustein `PebsKlappen` (Stand 02.01.2027, gleich in allen Karten) kann das auch für Bereiche mit eigenem Verfahren:
+  `${PebsKlappen.kopf(offen)}` in die Zeile oben (`kopf(offen, true)` mit dem Wort „aufklappen“, `kopf(offen, false, true)`,
+  wenn der Inhalt in derselben Zeile steckt), `${PebsKlappen.fuss('data-aktion="…"')}` ans Ende mit denselben data-Angaben,
+  `${PebsKlappen.kopfKlein(offen)}` an kleine Knöpfe. Keine eigenen `mdi:chevron-up/down` mehr in solche Zeilen.
+- Kacheln oben (`kachelnHtml`, Aktion `kachel`, Zustand `this._kachel` = `fahrten` | `tanken`): `kachelAufHtml` zeigt darunter die Werte
+  des Autos (Monat und gesamt) und seine Fahrten bzw. Tankungen. Ist der passende Reiter schon offen, steht statt der Liste nur ein
+  Hinweis, damit sie nicht doppelt da ist. Die Kacheln wechseln den Reiter nicht mehr.

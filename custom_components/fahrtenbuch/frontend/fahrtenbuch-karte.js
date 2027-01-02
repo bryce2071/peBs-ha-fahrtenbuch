@@ -27,7 +27,7 @@
  *   tab: fahrten | laden | tanken | uebersicht | summen
  *   personen: [Anna, Ben]          # Fahrer zum Antippen
  */
-const FBK_VERSION = "1.25.2";
+const FBK_VERSION = "1.26.0";
 const FBK_HERKUNFT = "peBs Fahrtenbuch";
 const BELEG_URL = "/api/fahrtenbuch/beleg";
 const WT = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
@@ -442,7 +442,7 @@ export function hilfeAllgemeinHtml(m) {
     "<b>Dubletten bei Tankbelegen</b> (neu in 1.17): Kommt ein Beleg zu einer Tankung, die schon einen hat, oder derselbe Beleg noch einmal, sortiert ihn das Fahrtenbuch von selbst aus (in Paperless bleibt er). Im peBs Assistenten steht dann oben unter „Zu tun“ nur eine Meldung mit „Zurückholen“. Passt ein Beleg nur zum Teil zu einer eingetragenen Tankung – gleicher Betrag, aber andere oder unlesbare Liter –, fragt der Assistent „Ist das doppelt?“ und zeigt beide direkt darunter.",
     "<b>Im peBs Assistenten korrigieren</b> (neu in 1.16): Dort steht unter jedem Dokument „Verarbeitet und weitergeleitet an“. „War kein Tankbeleg“ nimmt einen Vorschlag zurück bzw. den Beleg von der Tankung (die Tankung bleibt). Rückgängig geht an derselben Stelle.",
     `Fahrten und Ladungen beim ${e} erkennt Home Assistant selbst – aus der Fahrzeug-Integration, der Wallbox und evcc. Eine Fahrt ist alles zwischen zwei Mal „geparkt“, bei dem der km-Stand gestiegen ist. Tankungen beim ${v} trägst du selbst ein.`,
-    `Die Kacheln oben vergleichen beide Autos je 100 km im gewählten Monat (mit ‹ › wechseln); antippen springt in den passenden Tab. „≈“ heißt geschätzt bzw. angenommen.`,
+    `Die Kacheln oben vergleichen beide Autos je 100 km im gewählten Monat (mit ‹ › wechseln); antippen klappt direkt darunter die Werte des Autos (Monat und gesamt) mit seinen Fahrten bzw. Tankungen auf, ohne den Reiter zu wechseln (neu in 1.26). Noch einmal antippen oder unten „Zuklappen“ schließt. „≈“ heißt geschätzt bzw. angenommen.`,
     `Strom kostet zuhause deinen Strompreis, Sonnenstrom den eigenen Wert aus den Einstellungen (Standard 8 ct, die entgangene Einspeisevergütung)${firma ? `, bei „${firma}“ nichts` : ""}; unterwegs zählt der gemerkte oder eingetragene Preis. Eine Fahrt kostet so viel, wie der Strom im Akku im Schnitt gekostet hat.`,
     `Beim ${v} rechnet das Fahrtenbuch nach der Volltank-Methode. Bis zwei Volltankungen da sind, nimmt der Vergleich einen angenommenen Verbrauch.`,
     `<b>Fehlender Tankbeleg</b> (neu in 1.19): Passen beim ${v} die Liter nicht zu den gefahrenen Kilometern, fragt das Fahrtenbuch nach und lässt den Zeitraum so lange aus dem Schnitt. Mehr dazu im Tab „Tanken“ unter „So funktioniert\'s“.`,
@@ -528,19 +528,52 @@ export function kachelnHtml(m) {
           : "noch keine Tankung";
   const ca = a.art === "annahme" ? "≈" : "";
   return `<div class="kacheln">
-  <button class="kachel" data-a="tab" data-v="fahrten">
+  <button class="kachel${m.kachel === "fahrten" ? " an" : ""}" data-a="kachel" data-v="fahrten" data-pebs-auf="${m.kachel === "fahrten" ? "auf" : "zu"}" aria-expanded="${m.kachel === "fahrten"}">
     <div class="kl">${icon("mdi:car-electric")}<span>${esc(NAMEN.e)}</span></div>
     <div class="kw"><b>${zahl(v, 1)}</b><span>kWh/100 km</span></div>
     <div class="kw"><b>${zahl(mg.eur_100, 2)}</b><span>€/100 km</span></div>
     <div class="ks">${esc(km(mg.km))}${steck ? " · ab Steckdose" : istZahl(v) ? " · laut Auto" : ""}</div>
   </button>
-  <button class="kachel" data-a="tab" data-v="tanken">
+  <button class="kachel${m.kachel === "tanken" ? " an" : ""}" data-a="kachel" data-v="tanken" data-pebs-auf="${m.kachel === "tanken" ? "auf" : "zu"}" aria-expanded="${m.kachel === "tanken"}">
     <div class="kl">${icon("mdi:gas-station")}<span>${esc(NAMEN.v)}</span></div>
     <div class="kw"><b>${ca}${zahl(a.l100, 1)}</b><span>l/100 km</span></div>
     <div class="kw"><b>${ca}${zahl(a.eur100, 2)}</b><span>€/100 km</span></div>
     <div class="ks">${esc(aSub)}</div>
   </button>
 </div>`;
+}
+
+// Ab 1.26.0: Eine Kachel antippen klappt direkt darunter die Werte des Autos (Monat und gesamt) und seine Fahrten bzw.
+// Tankungen auf – früher wechselte sie nur den Reiter. Ist der passende Reiter schon offen, steht die Liste ohnehin darunter.
+export function kachelAufHtml(m) {
+  const d = m.daten;
+  const e = m.kachel === "fahrten";
+  if (!d || (!e && m.kachel !== "tanken")) return "";
+  const mit = (x, st, einheit) => (istZahl(x) ? `${zahl(x, st)}${NB}${einheit}` : "–");
+  const zeilenE = (s) => [
+    ["Strecke", km(s.km)], ["Fahrten", istZahl(s.fahrten) ? zahl(s.fahrten, 0) : "–"],
+    ["Verbrauch ab Steckdose", mit(s.verbrauch_steckdose, 1, KWH100)], ["Verbrauch laut Auto", mit(s.verbrauch_akku, 1, KWH100)],
+    ["Kosten je 100 km", istZahl(s.eur_100) ? eur(s.eur_100) : "–"], ["Geladen", mit(s.geladen_kwh, 1, "kWh")], ["Bezahlt fürs Laden", istZahl(s.ladekosten) ? eur(s.ladekosten) : "–"],
+  ];
+  const zeilenV = (s) => [
+    ["Strecke", Number(s.km) > 0 ? km(s.km) : "–"], ["Tankungen", istZahl(s.tankungen) ? zahl(s.tankungen, 0) : "–"],
+    ["Verbrauch je 100 km", mit(s.l100, 1, "l")], ["Kosten je 100 km", istZahl(s.eur100) ? eur(s.eur100) : "–"],
+    ["Getankt", Number(s.tankungen) > 0 ? mit(s.liter, 1, "l") : "–"], ["Bezahlt", Number(s.tankungen) > 0 ? eur(s.eur) : "–"],
+  ];
+  const werte = (summe) => (e ? zeilenE((summe || {}).mg || {}) : zeilenV((summe || {}).astra || {}));
+  const monat = werte(d.summe_monat);
+  const gesamt = JSON.stringify(d.summe_gesamt) !== JSON.stringify(d.summe_monat) ? werte(d.summe_gesamt) : null;
+  const name = e ? NAMEN.e : NAMEN.v;
+  let html = `<div class="ka-titel">${esc(name)}</div><table class="vgl"><thead><tr><th></th><th>${esc(monatText(m.monat))}</th>${gesamt ? "<th>Gesamt</th>" : ""}</tr></thead><tbody>${monat.map((z, i) => `<tr><td>${esc(z[0])}</td><td>${esc(z[1])}</td>${gesamt ? `<td>${esc(gesamt[i][1])}</td>` : ""}</tr>`).join("")}</tbody></table>`;
+  if (!e) {
+    const art = astraWerte(d, m.annahme).art;
+    if (art === "gesamt") html += `<p class="klein notiz">Für diesen Monat gibt es noch keinen Verbrauch – die Kachel zeigt den Schnitt aller Tankungen.</p>`;
+    else if (art === "annahme") html += `<p class="klein notiz">Noch kein gemessener Verbrauch – die Kachel rechnet mit dem angenommenen Wert aus den Einstellungen.</p>`;
+  }
+  if (m.tab === m.kachel) html += `<p class="klein notiz">${e ? "Die Fahrten" : "Die Tankungen"} stehen gleich darunter im offenen Reiter „${e ? "Fahrten" : "Tanken"}“.</p>`;
+  else if (e) html += fahrtenHtml(m);
+  else html += (d.tankungen || []).length ? `<div class="klein liste-info">alle Tankungen (${esc(name)})</div>${d.tankungen.map(tankungZeileHtml).join("")}` : `<div class="leer">Noch keine Tankung eingetragen.</div>`;
+  return `<div class="kachel-auf">${html}<div class="pebs-klapp-fuss" role="button" tabindex="0" data-a="kachel" data-v="${m.kachel}">Zuklappen</div></div>`;
 }
 
 export function fahrtZeileHtml(f) {
@@ -1118,7 +1151,7 @@ export function karteHtml(m) {
   ${m.laedt ? `<span class="lade" title="Lade …">${icon("mdi:loading")}</span>` : ""}
 </div>
 ${offen}${status}
-${d ? kachelnHtml(m) : ""}
+${d ? kachelnHtml(m) + kachelAufHtml(m) : ""}
 ${d && !m.hilfeOben ? hilfeAllgemeinHtml(m) : ""}
 <div class="tabs" role="tablist">${TABS.map(([k, n]) => `<button role="tab" data-a="tab" data-v="${k}" class="${m.tab === k ? "an" : ""}" aria-selected="${m.tab === k}">${n}${typeof m.claude === "function" ? m.claude(k) : ""}${k === "tanken" && d && tankenOffen(m) ? `<span class="tab-zahl">${tankenOffen(m)}</span>` : ""}</button>`).join("")}</div>
 <div class="inhalt${m.laedt && d && d.monat !== m.monat ? " alt" : ""}">${d && !m.hilfeOben ? hilfeTabHtml(m) : ""}${inhalt}</div>
@@ -1360,6 +1393,9 @@ ha-card { padding: 10px 12px 10px; }
 .status.fehler { color: var(--error-color, #db4437); }
 .kacheln { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0 8px; }
 .kachel { text-align: left; border: 0; border-radius: 12px; padding: 10px 12px; background: var(--secondary-background-color, rgba(127,127,127,.08)); color: var(--primary-text-color); font: inherit; cursor: pointer; display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.kachel.an { outline: 2px solid var(--primary-color); outline-offset: -2px; }
+.kachel-auf { border: 1px solid var(--divider-color); border-radius: 12px; padding: 8px 10px 6px; margin: 0 0 10px; }
+.ka-titel { font-weight: 500; margin: 0 2px 4px; }
 .kl { display: flex; align-items: center; gap: 6px; font-size: .88em; color: var(--secondary-text-color); margin-bottom: 3px; }
 .kl ha-icon { --mdc-icon-size: 18px; }
 .kw { display: flex; align-items: baseline; gap: 5px; white-space: nowrap; }
@@ -4478,6 +4514,7 @@ if (typeof HTMLElement !== "undefined" && typeof customElements !== "undefined" 
         cfg: this._cfg,
         daten: this._daten,
         tab: this._tab,
+        kachel: this._kachel || "", // ab 1.26.0: aufgeklappte Kachel (fahrten | tanken)
         aw: this._aw || AW_STANDARD,
         monat: this._monat || (this._daten && this._daten.monat) || heuteIn(this._tz()).slice(0, 7),
         heute: heuteIn(this._tz()),
@@ -4736,6 +4773,9 @@ if (typeof HTMLElement !== "undefined" && typeof customElements !== "undefined" 
         try { localStorage.setItem("fbk_tab", v); } catch (err) { /* egal */ }
         this._render();
         if (v === "summen" && d && !Array.isArray(d.ladungen_alle) && !this._laedt) this._laden();
+      } else if (a === "kachel") {
+        this._kachel = this._kachel === v ? "" : v;
+        this._render();
       } else if (a === "aw") {
         this._aw = awPruefen({ ...this._aw, [el.dataset.k]: v });
         try { localStorage.setItem("fbk_aw", JSON.stringify(this._aw)); } catch (err) { /* egal */ }

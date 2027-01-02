@@ -27,7 +27,8 @@ Alle Einstellungen der Karte lassen sich ab 1.22.0 im Karten-Editor von Home Ass
   entgangene Einspeisevergütung), ein Ort mit **kostenlosem Laden** (z. B. beim Arbeitgeber), andere Ladeorte
   mit gemerktem oder eingetragenem Preis. Fahrtkosten nach dem gleitenden Durchschnittspreis des Akkuinhalts.
 - **Verbrenner:** Tankungen mit Datum, km-Stand, Litern und Preis; Verbrauch nach der Volltank-Methode. Bis zwei
-  Volltankungen da sind, rechnet der Vergleich mit einem angenommenen Verbrauch.
+  Volltankungen da sind, rechnet der Vergleich mit einem angenommenen Verbrauch. Eine Kachel antippen klappt die Werte
+  des Autos (Monat und gesamt) mit seinen Fahrten bzw. Tankungen direkt darunter auf (ab 1.26.0).
 - **Fehlender Tankbeleg (ab 1.19.0):** Passen zwischen zwei Volltankungen die Liter nicht zu den Kilometern (unter 70 %
   des üblichen Verbrauchs, mindestens 10 l zu wenig), zählt der Zeitraum vorerst nicht mit und das Fahrtenbuch fragt nach:
   passende Abbuchung nachtragen, ohne Beleg nachtragen, nicht mitrechnen oder „Stimmt so“.
