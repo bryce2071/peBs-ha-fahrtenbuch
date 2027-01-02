@@ -27,7 +27,7 @@
  *   tab: fahrten | laden | tanken | uebersicht | summen
  *   personen: [Anna, Ben]          # Fahrer zum Antippen
  */
-const FBK_VERSION = "1.25.1";
+const FBK_VERSION = "1.25.2";
 const FBK_HERKUNFT = "peBs Fahrtenbuch";
 const BELEG_URL = "/api/fahrtenbuch/beleg";
 const WT = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
@@ -433,7 +433,7 @@ export function hilfeAllgemeinHtml(m) {
   const v = esc(NAMEN.v);
   const firma = NAMEN.firma ? esc(NAMEN.firma) : "";
   return hilfeHtml(m, "allgemein", "Wichtig zu wissen", [
-    "<b>Mit zwei Fingern zoomen (neu in 1.24):</b> Das Foto eines Tankbelegs (antippen macht es groß) lässt sich mit zwei Fingern größer und kleiner ziehen; die Stelle zwischen den Fingern bleibt stehen, mit einem Finger schiebst du den Ausschnitt. Am Rechner: Strg + Mausrad. Gezoomt wird nur die Datei in ihrem Rahmen, nicht die ganze Seite. Ein PDF öffnet sich im eigenen Fenster, dort zoomt die App bzw. der Browser selbst.",
+    "<b>Mit zwei Fingern zoomen (neu in 1.24):</b> Das Foto eines Tankbelegs (antippen macht es groß) lässt sich mit zwei Fingern größer und kleiner ziehen; die Stelle zwischen den Fingern bleibt stehen, mit einem Finger schiebst du den Ausschnitt. Am Rechner: Strg + Mausrad. Gezoomt wird nur die Datei in ihrem Rahmen, nicht die ganze Seite. Ein PDF öffnet seit 1.25 ebenfalls gleich hier groß – siehe „Groß ansehen und drucken“.",
     "<b>Groß ansehen und drucken (neu in 1.25):</b> Am Tankbeleg (Foto oder PDF) steht jetzt „Drucken“. Ein PDF öffnet beim Antippen gleich hier groß statt in einem neuen Fenster. Dort gibt es Plus und Minus, zwei Finger zum Zoomen und „Drucken“: Das schickt es direkt an den Drucker zu Hause (Schwarzweiß voreingestellt; Farbe, Seiten und Exemplare wählst du vorher), gespeichert wird nichts. Das Kreuz oder die Zurück-Taste schließt die Ansicht, du bist wieder an derselben Stelle. Braucht den peBs Assistenten (ab 1.122).",
     "<b>Einstellungen in Feldern (neu in 1.22):</b> Fahrer, Überschrift und Start-Reiter änderst du so: Dashboard bearbeiten (Stift oben rechts), dann bei der Karte „Bearbeiten“. Alles steht dort in Feldern, ohne Code.",
     "<b>Fragezeichen und Zahnrad (neu in 1.20):</b> Alle Erklärungen stehen jetzt hinter dem <b>Fragezeichen</b> rechts über der Karte – immer nur die zu dem, was gerade offen ist, und darunter „Allgemein“. Das <b>Zahnrad</b> daneben öffnet die Einstellungen; seit 1.21 alle Einstellungen des Fahrtenbuchs und darunter die Schalter „Im Menü mitzählen“ – das Zahnrad in der Kopfzeile der Karte und das Fenster „Einstellungen“ gibt es nicht mehr. Nur die beiden Zeichen öffnen. Der Bereich geht direkt darunter auf (Erklärungen grün, Einstellungen blau umrandet) und lässt sich oben und unten über die Zeile mit dem Pfeil schließen.",
@@ -451,6 +451,7 @@ export function hilfeAllgemeinHtml(m) {
     `<b>Speichern:</b> Der Knopf in der Maske blinkt „Wird gespeichert …“. Danach schließt sich die Maske und die Karte meldet, was gespeichert ist – klappt es nicht, bleibt sie offen, der Knopf zeigt rot „✗ Nicht gespeichert“ und der Grund steht in der Maske.`,
     `<b>Markieren und kopieren:</b> Texte und Zahlen lange antippen (Handy, Tablet) oder mit der Maus ziehen bzw. doppelt klicken – dann wie gewohnt kopieren. Solange etwas markiert ist, aktualisiert sich die Karte nicht, damit die Markierung bleibt; danach holt sie es nach. In Diagrammen zeigt ein Tipp auf einen Balken, Punkt oder ein Stück die Werte in einem Zettel: Er bleibt stehen, bis du daneben tippst, lässt sich markieren und hat „Kopieren“ für alles.`,
     `<b>Weitergeben und fragen:</b> Unter dem Vergleich ${e} ↔ ${v} (Monat und gesamt), „Woher kam der Strom?“, „Nach Monaten“ und den Summen stehen <b>Kopieren</b>, <b>Teilen</b>, <b>Als Aufgabe</b> und <b>Claude fragen</b>. Kopiert und geteilt wird, was dort zu sehen ist; Teilen schickt es an eine App (in der Android-App von Home Assistant „Teilen mit …“, dort „Nur einmal“ wählen), Als Aufgabe öffnet das Formular von peBs Familienaufgaben vorausgefüllt (Tag #Auto), Claude fragen schickt die Frage samt Text an den peBs Assistenten – die Antwort steht darunter. Unter der letzten Antwort von Claude steht <b>Antworten</b> (neu in 1.14): Das Feld öffnet sich genau dort, und Claude sieht beim Antworten seine Antwort davor.`,
+    `<b>Volle Breite:</b> Die Karte nutzt immer die ganze Breite des Fensters – am Handy, am Tablet und am Rechner.`,
     `<b>✕ zum Leeren:</b> Steht in einem Such- oder Eingabefeld etwas, zeigt es rechts ein ✕ – in Suchfeldern immer, in den anderen Feldern, während du darin schreibst (am Rechner auch beim Darüberfahren). Ein Tipp darauf leert das Feld; ein Suchfeld leert sich, ohne dass die Tastatur aufgeht. Strg+Z holt den Text gleich danach zurück. Datum und Uhrzeit haben kein ✕.`,
     `<b>An der Buchung in peBs Kontoauszüge (neu dort in 1.61):</b> Jede Tankung steht auch an ihrer Abbuchung (gleicher Betrag, höchstens 3 Tage daneben) – mit Liter, Preis, km-Stand und Tankbeleg. Eine Tankzahlung, die hier noch fehlt, trägt dort die Marke „Tankbeleg fehlt“; aufgeklappt geht es zum Hochladen oder direkt zum Eintrag im Persönlichen Assistenten.`,
     `<b>Dazu in anderen Integrationen (peBs-Verbund, neu in 1.15):</b> Im peBs Assistenten steht unter jedem offenen Tankbeleg und jeder Tankzahlung („Zu entscheiden“) eingeklappt eine Zeile „Dazu in anderen Integrationen“ – antippen zeigt, was die anderen peBs-Integrationen dazu wissen: die Buchung aus peBs Kontoauszüge mit Verwendungszweck, einen Kassenzettel aus peBs Einkäufe zur selben Zahlung (dann ist es eher kein Tankbeleg), das Dokument im Assistenten. Umgekehrt steht unter dem Beleg-Dokument im Assistenten und unter der Tankbuchung die Tankung von hier. Das Fahrtenbuch liest dafür nur, es ändert nichts.`,
@@ -2213,6 +2214,12 @@ if (typeof HTMLElement !== "undefined" && typeof customElements !== "undefined" 
   // nach oben hinausgeschoben war. Am Aufbau der Karte ändert sich nichts: Pfeil und Zeile unten sind reine Gestaltung
   // (::after), der Tipp auf die Zeile unten wird an der Wurzel abgefangen; die Karte erfährt das Zuklappen wie gewohnt über
   // „toggle“. Ausnehmen: <details data-pebs-klapp="aus"> (z. B. Menüs, die nur wie ein Aufklapp-Bereich gebaut sind).
+  // Bereiche mit eigenem Verfahren (die Karte merkt sich selbst, was offen ist, und zeichnet neu; ab 02.01.2027): In die Zeile
+  // oben kommt ${PebsKlappen.kopf(offen)} – Doppelpfeil rechts, mit kopf(offen, true) steht davor „aufklappen“ bzw.
+  // „zuklappen“, mit kopf(offen, false, true) sitzt der Pfeil oben (der aufgeklappte Inhalt steckt in derselben Zeile). Ans
+  // Ende des offenen Bereichs kommt ${PebsKlappen.fuss(`data-aktion="…"`)} mit genau den data-Angaben der Zeile oben: eine
+  // Zeile über die ganze Breite, die dasselbe auslöst; danach rollt die Zeile oben wieder ins Bild. Ein kleiner Knopf oder Link,
+  // der darunter etwas aufklappt, bekommt ${PebsKlappen.kopfKlein(offen)}: kleiner Doppelpfeil hinter dem Text.
   // Einbinden: PebsKlappen.anbinden(shadowRoot) – auch für Fenster mit eigener Wurzel; mehrfaches Anbinden schadet nicht.
   class PebsKlappen {
     static anbinden(wurzel) {
@@ -2236,6 +2243,47 @@ if (typeof HTMLElement !== "undefined" && typeof customElements !== "undefined" 
       }
       if (typeof wurzel.addEventListener !== "function") return;
       wurzel.addEventListener("click", (e) => this.klick(e));
+      wurzel.addEventListener("click", (e) => this.fussKlick(e), true);
+      wurzel.addEventListener("keydown", (e) => {
+        if (e.defaultPrevented || (e.key !== "Enter" && e.key !== " ") || !e.target?.classList?.contains("pebs-klapp-fuss")) return;
+        e.preventDefault();
+        e.target.click();
+      });
+    }
+
+    // Angaben für die Zeile oben eines Bereichs mit eigenem Verfahren
+    static kopf(auf, wort = false, innen = false) {
+      return ` data-pebs-kopf="${auf ? "auf" : "zu"}"${wort ? " data-pebs-wort" : ""}${innen ? " data-pebs-innen" : ""}`;
+    }
+
+    // kleiner Doppelpfeil hinter einem Knopf oder Link, der darunter etwas aufklappt
+    static kopfKlein(auf) {
+      return ` data-pebs-auf="${auf ? "auf" : "zu"}"`;
+    }
+
+    // Zeile „Zuklappen“ unten; angaben = dieselben data-Angaben wie in der Zeile oben
+    static fuss(angaben, text = "Zuklappen") {
+      return `<div class="pebs-klapp-fuss" role="button" tabindex="0" ${angaben}>${text}</div>`;
+    }
+
+    // Tipp auf „Zuklappen“ unten: Die Karte klappt selbst zu (gleiche data-Angaben) – hier rollt nur die Zeile oben ins Bild
+    fussKlick(e) {
+      const f = e.target?.closest?.(".pebs-klapp-fuss");
+      if (!f || typeof requestAnimationFrame !== "function") return;
+      const daten = [...f.attributes].filter((a) => a.name.startsWith("data-") && !/^data-pebs-(kopf|auf|wort|innen|weiter)$/.test(a.name));
+      if (!daten.length) return;
+      const passt = (el) => daten.every((a) => el.getAttribute(a.name) === a.value);
+      const wahl = daten.map((a) => `[${a.name}]`).join("");
+      const zeigen = (rest) => {
+        const kopf = [...this.wurzel.querySelectorAll(`[data-pebs-kopf]${wahl}, [data-pebs-auf]${wahl}`)].find(passt);
+        if (kopf && (kopf.getAttribute("data-pebs-kopf") || kopf.getAttribute("data-pebs-auf")) === "zu") {
+          if (typeof PebsPosition !== "undefined" && PebsPosition.zeigen) return PebsPosition.zeigen(kopf);
+          const r = kopf.getBoundingClientRect();
+          const hoehe = window.innerHeight || document.documentElement.clientHeight;
+          if (r.top < 64 || r.top > hoehe - 40) kopf.scrollIntoView({ block: "center", behavior: "auto" });
+        } else if (rest) setTimeout(() => zeigen(rest - 1), 120);
+      };
+      requestAnimationFrame(() => requestAnimationFrame(() => zeigen(5)));
     }
 
     // Ein Klick, der den Bereich selbst trifft (nicht seinen Inhalt), und zwar in der Zeile ganz unten
@@ -2290,6 +2338,35 @@ if (typeof HTMLElement !== "undefined" && typeof customElements !== "undefined" 
           margin: 8px 0 0; padding: 10px 30px 10px 4px; border-top: 1px solid var(--divider-color, rgba(127, 127, 127, 0.3));
           color: var(--secondary-text-color, #727272); font-size: 13px; font-weight: 400; text-align: left; cursor: pointer;
           background: ${hoch} right 4px center / 22px 22px no-repeat; -webkit-tap-highlight-color: transparent; }
+        [data-pebs-kopf] { position: relative; box-sizing: border-box; cursor: pointer; padding-right: 34px !important;
+          -webkit-tap-highlight-color: transparent; }
+        [data-pebs-kopf][data-pebs-innen] { padding-right: 0 !important; }
+        [data-pebs-kopf]::after { content: ""; position: absolute; right: 6px; top: 50%; width: 22px; height: 22px; margin: -11px 0 0;
+          padding: 0; border: 0; transform: none; background: #8a8a8a; pointer-events: none;
+          -webkit-mask: ${runter} center / 22px 22px no-repeat; mask: ${runter} center / 22px 22px no-repeat; }
+        [data-pebs-kopf="auf"]::after { -webkit-mask-image: ${hoch}; mask-image: ${hoch}; }
+        [data-pebs-kopf][data-pebs-innen]::after { top: 10px; margin: 0; }
+        [data-pebs-kopf][data-pebs-wort] { padding-right: 112px !important; }
+        [data-pebs-kopf][data-pebs-wort]::before { content: "aufklappen"; position: absolute; right: 31px; top: 50%; height: 20px;
+          margin: -10px 0 0; line-height: 20px; font-size: 12px; font-weight: 600; color: var(--primary-color, #03a9f4);
+          white-space: nowrap; pointer-events: none; }
+        [data-pebs-kopf="auf"][data-pebs-wort]::before { content: "zuklappen"; }
+        [data-pebs-kopf][data-pebs-wort]::after { background: var(--primary-color, #03a9f4); }
+        [data-pebs-auf]::after { content: ""; display: inline-block; flex: none; width: 16px; height: 16px; margin: 0 -2px 0 4px; padding: 0;
+          border: 0; vertical-align: -3px; background: currentColor; -webkit-mask: ${runter} center / 16px 16px no-repeat;
+          mask: ${runter} center / 16px 16px no-repeat; }
+        [data-pebs-auf="auf"]::after { -webkit-mask-image: ${hoch}; mask-image: ${hoch}; }
+        :is(.kpi, .kachel)[data-pebs-auf] { position: relative; }
+        :is(.kpi, .kachel)[data-pebs-auf]::after { position: absolute; top: 7px; right: 8px; margin: 0; background: #8a8a8a; }
+        .pebs-klapp-fuss { display: block; box-sizing: border-box; width: 100%; margin: 8px 0 2px; padding: 8px 34px 8px 10px;
+          min-height: 36px; line-height: 20px; border: 0; border-radius: 8px; font-size: 13px; font-weight: 600; text-align: left;
+          color: var(--secondary-text-color, #727272); cursor: pointer; user-select: none; -webkit-user-select: none;
+          background: ${hoch} right 6px center / 22px 22px no-repeat rgba(127, 127, 127, 0.14);
+          -webkit-tap-highlight-color: transparent; }
+        @media (max-width: 480px) {
+          [data-pebs-kopf][data-pebs-wort] { padding-right: 34px !important; }
+          [data-pebs-kopf][data-pebs-wort]::before { display: none; }
+        }
       `;
     }
   }
