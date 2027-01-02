@@ -27,7 +27,7 @@
  *   tab: fahrten | laden | tanken | uebersicht | summen
  *   personen: [Anna, Ben]          # Fahrer zum Antippen
  */
-const FBK_VERSION = "1.26.0";
+const FBK_VERSION = "1.26.1";
 const FBK_HERKUNFT = "peBs Fahrtenbuch";
 const BELEG_URL = "/api/fahrtenbuch/beleg";
 const WT = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
@@ -433,6 +433,7 @@ export function hilfeAllgemeinHtml(m) {
   const v = esc(NAMEN.v);
   const firma = NAMEN.firma ? esc(NAMEN.firma) : "";
   return hilfeHtml(m, "allgemein", "Wichtig zu wissen", [
+    "<b>Sprung in den Berater – und genau dorthin zurück (neu mit peBs Assistent 1.126):</b> „+ Tanken“, „Beleg hochladen“ und die Hinweise im Tab „Tanken“ öffnen den peBs Assistenten. „Zurück zur Tankbelege-Übersicht“ und die Zurück-Geste führen in denselben Tab an dieselbe Stelle – mit allem, was dort aufgeklappt, gefiltert oder gesucht war. Gemerkt wird das nur auf diesem Gerät.",
     "<b>Mit zwei Fingern zoomen (neu in 1.24):</b> Das Foto eines Tankbelegs (antippen macht es groß) lässt sich mit zwei Fingern größer und kleiner ziehen; die Stelle zwischen den Fingern bleibt stehen, mit einem Finger schiebst du den Ausschnitt. Am Rechner: Strg + Mausrad. Gezoomt wird nur die Datei in ihrem Rahmen, nicht die ganze Seite. Ein PDF öffnet seit 1.25 ebenfalls gleich hier groß – siehe „Groß ansehen und drucken“.",
     "<b>Groß ansehen und drucken (neu in 1.25):</b> Am Tankbeleg (Foto oder PDF) steht jetzt „Drucken“. Ein PDF öffnet beim Antippen gleich hier groß statt in einem neuen Fenster. Dort gibt es Plus und Minus, zwei Finger zum Zoomen und „Drucken“: Das schickt es direkt an den Drucker zu Hause (Schwarzweiß voreingestellt; Farbe, Seiten und Exemplare wählst du vorher), gespeichert wird nichts. Das Kreuz oder die Zurück-Taste schließt die Ansicht, du bist wieder an derselben Stelle. Braucht den peBs Assistenten (ab 1.122).",
     "<b>Einstellungen in Feldern (neu in 1.22):</b> Fahrer, Überschrift und Start-Reiter änderst du so: Dashboard bearbeiten (Stift oben rechts), dann bei der Karte „Bearbeiten“. Alles steht dort in Feldern, ohne Code.",
